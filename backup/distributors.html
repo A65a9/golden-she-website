@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden SHE - Become a Partner | Distributors & Wholesalers</title>
+    <meta name="description" content="Become a Golden SHE partner. Join us in making affordable menstrual products accessible across Africa. Retailers, NGOs, schools, clinics welcome.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #2D2D2D;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --deep-pink: #C2185B;
+            --light-pink: #F8BBD0;
+            --soft-pink: #FCE4EC;
+            --gold: #D4AF37;
+            --dark: #2D2D2D;
+            --gray: #666666;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--soft-pink); }
+        ::-webkit-scrollbar-thumb { background: var(--deep-pink); border-radius: 5px; }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--light-pink) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+        .preloader.hide { opacity: 0; visibility: hidden; }
+        .loader .heart { font-size: 60px; animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .navbar.scrolled { background: white; box-shadow: 0 5px 30px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo h1 { color: var(--deep-pink); font-size: 28px; font-family: 'Playfair Display', serif; }
+        .logo p { font-size: 11px; color: var(--gold); font-style: italic; letter-spacing: 1px; }
+        .nav-links { display: flex; list-style: none; gap: 30px; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; transition: all 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--deep-pink); transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover { color: var(--deep-pink); }
+        .btn-primary { background: var(--deep-pink); color: white; padding: 8px 25px; border-radius: 30px; transition: all 0.3s; }
+        .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--light-pink) 100%);
+            padding: 160px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before { content: '🤝'; position: absolute; font-size: 250px; opacity: 0.08; bottom: -80px; right: -80px; animation: float 6s infinite; }
+        @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+        .page-header h1 { font-size: 56px; color: var(--deep-pink); margin-bottom: 15px; font-weight: 800; font-family: 'Playfair Display', serif; }
+        .page-header p { font-size: 20px; color: var(--gray); max-width: 700px; margin: 0 auto; }
+
+        .section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-pink { background: linear-gradient(135deg, var(--soft-pink) 0%, var(--light-pink) 100%); }
+        .section-title { text-align: center; font-size: 42px; color: var(--deep-pink); margin-bottom: 15px; font-weight: 700; font-family: 'Playfair Display', serif; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 3px; background: linear-gradient(90deg, var(--deep-pink), var(--gold)); margin: 15px auto 0; border-radius: 2px; }
+
+        /* Partner Types Grid */
+        .partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .partner-card { background: white; border-radius: 20px; padding: 35px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: all 0.3s; border-bottom: 3px solid var(--gold); }
+        .partner-card:hover { transform: translateY(-8px); }
+        .partner-icon { font-size: 55px; margin-bottom: 20px; }
+        .partner-card h3 { color: var(--deep-pink); font-size: 24px; margin-bottom: 15px; }
+
+        /* Benefits Grid */
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px; }
+        .benefit-card { background: white; padding: 30px; border-radius: 20px; text-align: center; transition: all 0.3s; border-left: 3px solid var(--gold); }
+        .benefit-card:hover { transform: translateY(-5px); }
+        .benefit-icon { font-size: 45px; margin-bottom: 15px; }
+        .benefit-card h4 { color: var(--deep-pink); font-size: 20px; }
+
+        /* How It Works */
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 40px; text-align: center; }
+        .step-number { width: 50px; height: 50px; background: var(--deep-pink); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 24px; font-weight: bold; }
+        .step h4 { color: var(--deep-pink); margin-bottom: 10px; }
+
+        /* Form */
+        .form-container { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin-top: 40px; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; }
+        .btn-submit { background: var(--deep-pink); color: white; border: none; padding: 14px 35px; border-radius: 50px; font-weight: 600; cursor: pointer; width: 100%; transition: all 0.3s; }
+        .btn-submit:hover { background: var(--gold); transform: translateY(-2px); }
+        .alert { padding: 15px 20px; border-radius: 10px; margin-bottom: 20px; }
+        .alert-success { background: #d4edda; color: #155724; border-left: 4px solid #28a745; }
+        .alert-error { background: #f8d7da; color: #721c24; border-left: 4px solid #dc3545; }
+        .hidden { display: none; }
+
+        /* CTA Section */
+        .cta-section { background: linear-gradient(135deg, var(--gold) 0%, var(--deep-pink) 100%); color: white; text-align: center; padding: 60px 20px; border-radius: 30px; margin: 40px auto; }
+        .cta-section h2 { font-size: 36px; margin-bottom: 20px; font-family: 'Playfair Display', serif; }
+
+        /* Footer */
+        .footer { background: #1a1a2e; color: #999; text-align: center; padding: 60px 20px 30px; }
+        .footer a { color: var(--gold); text-decoration: none; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: left; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .social-links a:hover { background: var(--gold); transform: translateY(-3px); }
+        .copyright { border-top: 1px solid #333; padding-top: 30px; }
+        .powered { margin-top: 15px; font-size: 12px; opacity: 0.7; }
+
+        /* Back to Top & WhatsApp */
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: var(--deep-pink); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 999; border: none; font-size: 20px; }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--gold); transform: translateY(-5px); }
+        .whatsapp-btn { position: fixed; bottom: 100px; right: 20px; background: #25D366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 999; transition: all 0.3s; text-decoration: none; }
+        .whatsapp-btn:hover { transform: scale(1.1); }
+
+        .menu-toggle { display: none; font-size: 28px; cursor: pointer; }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; text-align: center; padding: 20px 0; }
+            .nav-links.active { display: flex; }
+            .page-header h1 { font-size: 36px; }
+            .section-title { font-size: 32px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader"><div class="heart">💛</div><p>Golden SHE</p></div>
+    </div>
+
+    <!-- Navigation - UPDATED: Added Blog link -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Golden SHE</h1>
+                <p>Because SHE is Strong & Secure</p>
+            </div>
+            <div class="menu-toggle">☰</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="impact.html">Impact</a></li>
+                <li><a href="distributors.html" class="active">Partners</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.php">Contact</a></li>
+                <li><a href="investors.html" class="btn-primary">Invest</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1 data-aos="fade-up">Become a Partner</h1>
+        <p data-aos="fade-up" data-aos-delay="100">Join the Golden SHE movement and help transform menstrual health access across Africa.</p>
+    </section>
+
+    <!-- Who We're Seeking -->
+    <section class="section" data-aos="fade-up">
+        <h2 class="section-title">Who We're Seeking</h2>
+        <div class="partner-grid">
+            <div class="partner-card" data-aos="zoom-in"><div class="partner-icon">🛍️</div><h3>Retailers</h3><p>Stores and shops to stock Golden SHE products</p></div>
+            <div class="partner-card" data-aos="zoom-in" data-aos-delay="100"><div class="partner-icon">💊</div><h3>Pharmacies</h3><p>Trusted health outlets for quality menstrual care</p></div>
+            <div class="partner-card" data-aos="zoom-in" data-aos-delay="200"><div class="partner-icon">📦</div><h3>Wholesalers</h3><p>Bulk distributors to expand reach</p></div>
+            <div class="partner-card" data-aos="zoom-in" data-aos-delay="300"><div class="partner-icon">🤝</div><h3>NGOs</h3><p>Non-profits working on women's health</p></div>
+            <div class="partner-card" data-aos="zoom-in" data-aos-delay="400"><div class="partner-icon">🏫</div><h3>Schools</h3><p>Educational institutions serving students</p></div>
+            <div class="partner-card" data-aos="zoom-in" data-aos-delay="500"><div class="partner-icon">🏥</div><h3>Clinics</h3><p>Healthcare facilities for communities</p></div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section section-pink" data-aos="fade-up">
+        <h2 class="section-title">Benefits of Partnering</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card" data-aos="zoom-in"><div class="benefit-icon">💰</div><h4>Competitive Pricing</h4><p>Attractive wholesale rates</p></div>
+            <div class="benefit-card" data-aos="zoom-in" data-aos-delay="100"><div class="benefit-icon">📢</div><h4>Marketing Support</h4><p>Co-branded materials</p></div>
+            <div class="benefit-card" data-aos="zoom-in" data-aos-delay="200"><div class="benefit-icon">⭐</div><h4>Brand Recognition</h4><p>Trusted impact-driven brand</p></div>
+            <div class="benefit-card" data-aos="zoom-in" data-aos-delay="300"><div class="benefit-icon">💛</div><h4>Community Impact</h4><p>Help those in need</p></div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" data-aos="fade-up">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-grid">
+            <div class="step"><div class="step-number">1</div><h4>Apply</h4><p>Fill out the application form</p></div>
+            <div class="step"><div class="step-number">2</div><h4>Review</h4><p>Our team reviews your application</p></div>
+            <div class="step"><div class="step-number">3</div><h4>Connect</h4><p>Discuss terms and details</p></div>
+            <div class="step"><div class="step-number">4</div><h4>Launch</h4><p>Start distributing products</p></div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section class="section" data-aos="fade-up">
+        <h2 class="section-title">Partner Application</h2>
+        <div class="form-container">
+            <div id="form-success" class="alert alert-success hidden">✅ Thank you! Your application has been submitted. We'll contact you within 48 hours.</div>
+            <div id="form-error" class="alert alert-error hidden">❌ Sorry, there was an error. Please try again.</div>
+            
+            <form id="partner-form" action="https://formspree.io/f/xnjrleyv" method="POST">
+                <input type="hidden" name="_subject" value="New Partner Application">
+                <div class="form-grid">
+                    <div class="form-group"><label>Full Name *</label><input type="text" name="name" required></div>
+                    <div class="form-group"><label>Organization Name *</label><input type="text" name="organization" required></div>
+                    <div class="form-group"><label>Email Address *</label><input type="email" name="email" id="email" required></div>
+                    <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" required></div>
+                    <div class="form-group"><label>Partner Type *</label><select name="partner_type" required><option value="">Select one</option><option value="Retailer">Retailer</option><option value="Pharmacy">Pharmacy</option><option value="Wholesaler">Wholesaler</option><option value="NGO">NGO</option><option value="School">School</option><option value="Clinic">Clinic</option></select></div>
+                    <div class="form-group"><label>Location</label><input type="text" name="location"></div>
+                    <div class="form-group full-width" style="grid-column: span 2;"><label>Tell us about your organization</label><textarea name="message" rows="4" required></textarea></div>
+                </div>
+                <input type="hidden" name="_replyto" id="_replyto">
+                <input type="hidden" name="_next" value="https://www.goldenshe.co.ls/thankyou.html">
+                <button type="submit" class="btn-submit" id="submitBtn">Submit Application →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Direct Contact -->
+    <section class="section" data-aos="zoom-in">
+        <div class="cta-section">
+            <h2><i class="fas fa-comments"></i> Prefer to talk directly?</h2>
+            <p>Contact our partnership team for a personalized discussion.</p>
+            <a href="mailto:partners@goldenshe.co.ls" style="background: white; color: var(--deep-pink); padding: 12px 30px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 10px; font-weight: 600;"><i class="fas fa-envelope"></i> Email Our Team</a>
+            <a href="https://wa.me/26662790939?text=Hello%20Golden%20SHE%2C%20I'm%20interested%20in%20becoming%20a%20partner" style="background: transparent; border: 2px solid white; color: white; padding: 12px 30px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 10px; font-weight: 600;"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Golden SHE</h4><p>Because SHE is Strong & Secure</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="products.html">Products</a></li><li><a href="impact.html">Impact</a></li><li><a href="distributors.html">Partners</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.php">Contact</a></li></ul></div>
+            <div class="footer-col"><h4>Get Involved</h4><ul><li><a href="distributors.html">Become a Partner</a></li><li><a href="contact.php">Contact Sales</a></li><li><a href="investors.html">Invest in Impact</a></li></ul></div>
+            <div class="footer-col"><h4>Contact</h4><ul><li><i class="fas fa-map-marker-alt"></i> Maseru, Lesotho</li><li><i class="fas fa-phone"></i> +266 6279 0939</li><li><i class="fas fa-envelope"></i> <a href="mailto:sales@goldenshe.co.ls">sales@goldenshe.co.ls</a></li></ul></div>
+        </div>
+        <div class="copyright"><p>&copy; 2026 Golden SHE (Pty) Ltd. All rights reserved.</p><p>💛 Empowering Her Every Cycle 💛</p><p class="powered">Powered by TP Technologies</p></div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/26662790939?text=Hello%20Golden%20SHE%2C%20I'm%20interested%20in%20becoming%20a%20partner" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(() => { document.getElementById('preloader').classList.add('hide'); }, 1000);
+        });
+
+        AOS.init({ duration: 800, once: false, offset: 100 });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            const backToTop = document.getElementById('backToTop');
+            window.scrollY > 50 ? navbar.classList.add('scrolled') : navbar.classList.remove('scrolled');
+            window.scrollY > 300 ? backToTop.classList.add('show') : backToTop.classList.remove('show');
+        });
+
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Formspree submission
+        const form = document.getElementById('partner-form');
+        const submitBtn = document.getElementById('submitBtn');
+        const successDiv = document.getElementById('form-success');
+        const errorDiv = document.getElementById('form-error');
+        const emailField = document.getElementById('email');
+        const replytoField = document.getElementById('_replyto');
+
+        emailField.addEventListener('input', function() { replytoField.value = this.value; });
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            successDiv.classList.add('hidden');
+            errorDiv.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (response.ok) {
+                    successDiv.classList.remove('hidden');
+                    form.reset();
+                    replytoField.value = '';
+                } else {
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                errorDiv.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Application →';
+            }
+        });
+    </script>
+</body>
+</html>

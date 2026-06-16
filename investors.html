@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Golden SHE - Investors | Invest in Impact</title>
+    <meta name="description" content="Invest in Golden SHE. Join us in empowering women and girls across Africa through affordable menstrual health products and sustainable local manufacturing.">
+    <meta name="keywords" content="impact investing, menstrual health investment, women empowerment, social enterprise, Lesotho">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #2D2D2D;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --deep-pink: #C2185B;
+            --light-pink: #F8BBD0;
+            --soft-pink: #FCE4EC;
+            --gold: #D4AF37;
+            --dark: #2D2D2D;
+            --gray: #666666;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--soft-pink); }
+        ::-webkit-scrollbar-thumb { background: var(--deep-pink); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--light-pink) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .preloader.hide { opacity: 0; visibility: hidden; }
+        .loader .heart { font-size: 60px; animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled { background: white; box-shadow: 0 5px 30px rgba(0,0,0,0.12); }
+        .nav-container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 15px 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .logo h1 { 
+            color: var(--deep-pink); 
+            font-size: 24px; 
+            font-family: 'Playfair Display', serif; 
+            transition: transform 0.3s ease; 
+        }
+        .logo:hover h1 { transform: scale(1.05); }
+        .logo p { 
+            font-size: 10px; 
+            color: var(--gold); 
+            font-style: italic; 
+            letter-spacing: 1px; 
+        }
+        .nav-links { 
+            display: flex; 
+            list-style: none; 
+            gap: 25px; 
+            align-items: center; 
+        }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--dark); 
+            font-weight: 500; 
+            font-size: 14px;
+            transition: all 0.3s ease; 
+            position: relative; 
+        }
+        .nav-links a::after { 
+            content: ''; 
+            position: absolute; 
+            bottom: -5px; 
+            left: 0; 
+            width: 0; 
+            height: 2px; 
+            background: var(--deep-pink); 
+            transition: width 0.3s ease; 
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover { 
+            color: var(--deep-pink); 
+            transform: translateY(-2px); 
+        }
+        .btn-primary { 
+            background: var(--deep-pink); 
+            color: white; 
+            padding: 8px 22px; 
+            border-radius: 30px; 
+            transition: all 0.3s ease; 
+            display: inline-block;
+        }
+        .btn-primary:hover { 
+            background: var(--gold); 
+            transform: translateY(-3px) scale(1.05); 
+            color: var(--dark);
+            box-shadow: 0 8px 25px rgba(194,24,91,0.3);
+        }
+        .btn-primary::after { display: none; }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--deep-pink);
+            padding: 8px 12px;
+            transition: all 0.3s ease;
+            z-index: 1001;
+            line-height: 1;
+        }
+        .menu-toggle:hover { 
+            color: var(--gold); 
+            transform: rotate(90deg); 
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--light-pink) 100%);
+            padding: 140px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before { 
+            content: '📈'; 
+            position: absolute; 
+            font-size: 250px; 
+            opacity: 0.08; 
+            bottom: -80px; 
+            right: -80px; 
+            animation: float 6s infinite; 
+        }
+        .page-header::after { 
+            content: '💛'; 
+            position: absolute; 
+            font-size: 180px; 
+            opacity: 0.06; 
+            top: -60px; 
+            left: -60px; 
+            animation: float 8s infinite reverse; 
+        }
+        @keyframes float { 
+            0%,100% { transform: translateY(0) rotate(0deg); } 
+            50% { transform: translateY(-20px) rotate(5deg); } 
+        }
+        .page-header h1 { 
+            font-size: 52px; 
+            color: var(--deep-pink); 
+            font-family: 'Playfair Display', serif; 
+            margin-bottom: 15px;
+            animation: fadeInDown 1s ease;
+        }
+        .page-header p { 
+            font-size: 18px; 
+            color: var(--gray); 
+            max-width: 700px; 
+            margin: 0 auto;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section { 
+            padding: 80px 20px; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            position: relative;
+        }
+        .section-pink { 
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--light-pink) 100%); 
+            border-radius: 40px; 
+            margin: 20px auto;
+            padding: 60px 20px;
+        }
+        .section-title { 
+            text-align: center; 
+            font-size: 42px; 
+            color: var(--deep-pink); 
+            font-family: 'Playfair Display', serif; 
+            margin-bottom: 15px; 
+        }
+        .section-title::after { 
+            content: ''; 
+            display: block; 
+            width: 80px; 
+            height: 3px; 
+            background: linear-gradient(90deg, var(--deep-pink), var(--gold)); 
+            margin: 15px auto 0; 
+            border-radius: 2px;
+            animation: expandWidth 2s infinite;
+        }
+        @keyframes expandWidth {
+            0%, 100% { width: 80px; }
+            50% { width: 120px; }
+        }
+
+        /* Pitch Grid */
+        .pitch-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 40px; 
+            margin-top: 40px; 
+        }
+        .pitch-card { 
+            background: white; 
+            border-radius: 20px; 
+            padding: 35px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border-bottom: 3px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+        .pitch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(194,24,91,0.05), transparent);
+            transition: left 0.6s;
+        }
+        .pitch-card:hover::before { left: 100%; }
+        .pitch-card:hover { 
+            transform: translateY(-10px) scale(1.02); 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        .pitch-icon { 
+            font-size: 50px; 
+            margin-bottom: 20px; 
+            display: inline-block;
+            transition: transform 0.5s ease;
+        }
+        .pitch-card:hover .pitch-icon { transform: scale(1.2) rotate(10deg); }
+        .pitch-card h3 { 
+            color: var(--deep-pink); 
+            font-size: 24px; 
+            margin-bottom: 15px; 
+            font-family: 'Playfair Display', serif; 
+            transition: color 0.3s;
+        }
+        .pitch-card:hover h3 { color: var(--gold); }
+        .pitch-card ul { 
+            list-style: none; 
+            padding-left: 0; 
+        }
+        .pitch-card li { 
+            padding: 10px 0; 
+            border-bottom: 1px solid #f0f0f0; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            font-size: 14px;
+        }
+        .pitch-card li:last-child { border-bottom: none; }
+        .pitch-card li i { 
+            color: var(--gold); 
+            width: 20px; 
+            transition: transform 0.3s;
+        }
+        .pitch-card:hover li i { transform: scale(1.1); }
+
+        /* Stats Grid */
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 30px; 
+            margin-top: 40px; 
+        }
+        .stat-card { 
+            background: white; 
+            padding: 35px 20px; 
+            border-radius: 20px; 
+            text-align: center; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-bottom: 2px solid var(--gold);
+        }
+        .stat-card:hover { 
+            transform: translateY(-8px) scale(1.02); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .stat-number { 
+            font-size: 44px; 
+            font-weight: 800; 
+            color: var(--deep-pink); 
+            font-family: 'Playfair Display', serif;
+            transition: color 0.3s;
+        }
+        .stat-card:hover .stat-number { color: var(--gold); }
+        .stat-label { 
+            color: var(--gray); 
+            font-weight: 500; 
+            margin-top: 10px; 
+            font-size: 14px;
+        }
+        .stat-card p { 
+            margin-top: 10px; 
+            font-size: 13px; 
+            color: var(--gray); 
+        }
+
+        /* Roadmap */
+        .roadmap { 
+            display: flex; 
+            justify-content: space-between; 
+            flex-wrap: wrap; 
+            gap: 30px; 
+            margin-top: 40px; 
+            position: relative; 
+        }
+        .roadmap::before { 
+            content: ''; 
+            position: absolute; 
+            top: 60px; 
+            left: 10%; 
+            right: 10%; 
+            height: 2px; 
+            background: linear-gradient(90deg, var(--deep-pink), var(--gold), var(--deep-pink)); 
+            z-index: 0; 
+        }
+        .phase { 
+            flex: 1; 
+            min-width: 200px;
+            background: white; 
+            padding: 35px; 
+            border-radius: 20px; 
+            text-align: center; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+            position: relative; 
+            z-index: 1; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .phase:hover { 
+            transform: translateY(-8px) scale(1.02); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .phase-number { 
+            background: linear-gradient(135deg, var(--deep-pink), #8E1A4F);
+            color: white; 
+            width: 55px; 
+            height: 55px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin: 0 auto 20px; 
+            font-weight: bold; 
+            font-size: 24px; 
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .phase:hover .phase-number { 
+            transform: scale(1.2) rotate(360deg); 
+            background: var(--gold); 
+            color: var(--dark);
+        }
+        .phase h4 { 
+            font-size: 22px; 
+            margin-bottom: 15px; 
+            color: var(--deep-pink);
+            transition: color 0.3s;
+        }
+        .phase:hover h4 { color: var(--gold); }
+        .phase p { color: var(--gray); font-size: 14px; }
+
+        /* Benefits Grid */
+        .benefits-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 30px; 
+            margin-top: 40px; 
+        }
+        .benefit-card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            text-align: center; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border-left: 3px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+        .benefit-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--deep-pink), var(--gold));
+            transition: width 0.6s ease;
+        }
+        .benefit-card:hover::after { width: 100%; }
+        .benefit-card:hover { 
+            transform: translateY(-8px) scale(1.02); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .benefit-icon { 
+            font-size: 45px; 
+            margin-bottom: 15px; 
+            transition: transform 0.5s ease;
+        }
+        .benefit-card:hover .benefit-icon { transform: scale(1.2) rotate(10deg); }
+        .benefit-card h4 { 
+            color: var(--deep-pink); 
+            font-size: 18px; 
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .benefit-card:hover h4 { color: var(--gold); }
+        .benefit-card p { color: var(--gray); font-size: 14px; }
+
+        /* Download Section */
+        .download-section { 
+            background: linear-gradient(135deg, var(--deep-pink) 0%, #8E1A4F 100%); 
+            border-radius: 30px; 
+            padding: 50px 40px; 
+            text-align: center; 
+            color: white; 
+            margin: 40px auto;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .download-section::before {
+            content: '📄';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.05;
+            bottom: -30px;
+            right: -30px;
+        }
+        .download-section:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 20px 50px rgba(194,24,91,0.3);
+        }
+        .download-section h2 { 
+            font-size: 32px; 
+            margin-bottom: 15px; 
+            font-family: 'Playfair Display', serif; 
+        }
+        .download-section p { 
+            opacity: 0.95; 
+            margin-bottom: 25px; 
+        }
+        .btn-download { 
+            background: white; 
+            color: var(--deep-pink); 
+            padding: 14px 35px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-weight: 600; 
+            display: inline-block; 
+            margin: 8px; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-download:hover { 
+            background: var(--gold); 
+            transform: translateY(-5px) scale(1.05);
+            color: var(--dark);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .btn-outline-download { 
+            background: transparent; 
+            border: 2px solid white; 
+            color: white; 
+        }
+        .btn-outline-download:hover { 
+            background: white; 
+            color: var(--deep-pink); 
+        }
+
+        /* CTA Section */
+        .cta-section { 
+            background: linear-gradient(135deg, var(--gold) 0%, var(--deep-pink) 100%); 
+            color: white; 
+            text-align: center; 
+            padding: 70px 20px; 
+            border-radius: 40px; 
+            margin: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '💛';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.08;
+            bottom: -60px;
+            right: -60px;
+            animation: pulse 4s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.08; }
+            50% { transform: scale(1.2); opacity: 0.15; }
+        }
+        .cta-section h2 { 
+            font-size: 38px; 
+            margin-bottom: 15px; 
+            font-family: 'Playfair Display', serif; 
+        }
+        .cta-section p { 
+            font-size: 16px; 
+            margin-bottom: 25px; 
+            opacity: 0.95;
+        }
+        .btn-cta { 
+            background: white; 
+            color: var(--deep-pink); 
+            padding: 14px 35px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-weight: 600; 
+            display: inline-block; 
+            margin: 8px; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-cta:hover { 
+            transform: translateY(-5px) scale(1.05); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            background: var(--gold);
+            color: var(--dark);
+        }
+        .btn-cta-outline { 
+            background: transparent; 
+            border: 2px solid white; 
+            color: white; 
+        }
+        .btn-cta-outline:hover { 
+            background: white; 
+            color: var(--deep-pink);
+        }
+
+        /* Footer */
+        .footer { 
+            background: #1a1a2e; 
+            color: #999; 
+            text-align: center; 
+            padding: 50px 20px 30px; 
+            margin-top: 50px; 
+        }
+        .footer a { 
+            color: var(--gold); 
+            text-decoration: none; 
+            transition: all 0.3s ease; 
+        }
+        .footer a:hover { 
+            color: white; 
+            transform: translateX(3px);
+        }
+        .footer-grid { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 40px; 
+            text-align: left; 
+            margin-bottom: 40px; 
+        }
+        .footer-col h4 { 
+            color: var(--gold); 
+            margin-bottom: 20px; 
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            display: inline-block;
+        }
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .footer-col:hover h4::after { width: 60px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { 
+            margin-bottom: 8px; 
+            transition: transform 0.3s ease;
+        }
+        .footer-col li:hover { transform: translateX(5px); }
+        .footer-col li i { 
+            width: 20px; 
+            color: var(--gold); 
+        }
+        .social-links { 
+            display: flex; 
+            gap: 15px; 
+            margin-top: 20px; 
+        }
+        .social-links a { 
+            width: 40px; 
+            height: 40px; 
+            background: rgba(255,255,255,0.1); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .social-links a:hover { 
+            background: var(--gold); 
+            transform: translateY(-5px) rotate(360deg) scale(1.1);
+        }
+        .copyright { border-top: 1px solid #333; padding-top: 30px; }
+        .powered { margin-top: 15px; font-size: 12px; opacity: 0.7; }
+
+        /* Live Indicator */
+        .live-indicator { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            background: #2ecc71; 
+            border-radius: 50%; 
+            margin-right: 8px; 
+            animation: livePulse 1.5s infinite; 
+            box-shadow: 0 0 5px #2ecc71; 
+        }
+        @keyframes livePulse { 
+            0%,100% { opacity: 1; transform: scale(1); } 
+            50% { opacity: 0.5; transform: scale(1.3); } 
+        }
+
+        /* Back to Top & WhatsApp */
+        .back-to-top { 
+            position: fixed; 
+            bottom: 30px; 
+            right: 30px; 
+            width: 50px; 
+            height: 50px; 
+            background: var(--deep-pink); 
+            color: white; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            cursor: pointer; 
+            opacity: 0; 
+            visibility: hidden; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            z-index: 999; 
+            border: none; 
+            font-size: 20px; 
+            box-shadow: 0 5px 15px rgba(194,24,91,0.3);
+        }
+        .back-to-top.show { 
+            opacity: 1; 
+            visibility: visible; 
+            animation: bounceIn 0.5s ease;
+        }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            60% { opacity: 1; transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .back-to-top:hover { 
+            background: var(--gold); 
+            transform: translateY(-5px) scale(1.1);
+            color: var(--dark);
+        }
+        .whatsapp-btn { 
+            position: fixed; 
+            bottom: 100px; 
+            right: 20px; 
+            background: #25D366; 
+            color: white; 
+            width: 55px; 
+            height: 55px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 28px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+            z-index: 999; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            text-decoration: none;
+            animation: whatsappPulse 2s infinite;
+        }
+        @keyframes whatsappPulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(37,211,102,0.3); }
+            50% { box-shadow: 0 4px 30px rgba(37,211,102,0.6); transform: scale(1.05); }
+        }
+        .whatsapp-btn:hover { 
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .section-title { font-size: 36px; }
+            .page-header h1 { font-size: 42px; }
+            .roadmap::before { display: none; }
+            .phase { min-width: 100%; }
+            .download-section { padding: 40px 25px; }
+            .cta-section h2 { font-size: 32px; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block !important; }
+            .nav-links {
+                display: none !important;
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+                background: white;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+                border-radius: 0 0 20px 20px;
+                z-index: 1000;
+                gap: 0;
+            }
+            .nav-links.active { display: flex !important; }
+            .nav-links li { width: 100%; }
+            .nav-links a { display: block; padding: 12px 0; font-size: 16px; }
+            .btn-primary { display: inline-block; width: auto; }
+
+            .page-header { padding: 120px 20px 60px; }
+            .page-header h1 { font-size: 32px; }
+            .page-header p { font-size: 15px; }
+
+            .section { padding: 50px 15px; }
+            .section-pink { padding: 40px 15px; border-radius: 25px; margin: 15px auto; }
+            .section-title { font-size: 28px; }
+
+            .pitch-grid { gap: 25px; }
+            .pitch-card { padding: 25px; }
+            .pitch-card h3 { font-size: 20px; }
+
+            .stats-grid { gap: 20px; }
+            .stat-card { padding: 25px 15px; }
+            .stat-number { font-size: 36px; }
+
+            .benefits-grid { gap: 20px; }
+            .benefit-card { padding: 25px 20px; }
+
+            .download-section { padding: 30px 20px; }
+            .download-section h2 { font-size: 26px; }
+            .btn-download { padding: 12px 25px; font-size: 14px; display: block; margin: 10px 0; }
+
+            .cta-section { padding: 40px 15px; margin: 20px 15px; border-radius: 25px; }
+            .cta-section h2 { font-size: 28px; }
+            .btn-cta { padding: 12px 25px; font-size: 14px; display: block; margin: 10px 0; }
+
+            .footer-grid { text-align: center; grid-template-columns: 1fr; gap: 30px; }
+            .social-links { justify-content: center; }
+            .footer-col h4::after { left: 50%; transform: translateX(-50%); }
+            .footer-col li:hover { transform: translateX(0); }
+
+            .back-to-top { width: 42px; height: 42px; font-size: 17px; bottom: 20px; right: 20px; }
+            .whatsapp-btn { width: 48px; height: 48px; font-size: 24px; bottom: 80px; right: 15px; }
+        }
+
+        @media (max-width: 480px) {
+            .page-header { padding: 100px 15px 40px; }
+            .page-header h1 { font-size: 28px; }
+            .page-header p { font-size: 13px; }
+
+            .section-title { font-size: 24px; }
+            .section { padding: 35px 12px; }
+
+            .pitch-card { padding: 20px; }
+            .pitch-icon { font-size: 40px; }
+            .pitch-card h3 { font-size: 18px; }
+            .pitch-card li { font-size: 13px; }
+
+            .stat-number { font-size: 28px; }
+            .stat-card p { font-size: 12px; }
+
+            .phase { padding: 25px; }
+            .phase h4 { font-size: 18px; }
+            .phase p { font-size: 13px; }
+
+            .benefit-card h4 { font-size: 16px; }
+            .benefit-icon { font-size: 35px; }
+
+            .download-section { padding: 25px 15px; }
+            .download-section h2 { font-size: 22px; }
+            .btn-download { font-size: 13px; padding: 10px 20px; }
+
+            .cta-section h2 { font-size: 22px; }
+            .cta-section p { font-size: 14px; }
+            .btn-cta { font-size: 13px; padding: 10px 20px; }
+
+            .logo h1 { font-size: 20px; }
+            .logo p { font-size: 8px; }
+
+            .back-to-top { width: 36px; height: 36px; font-size: 14px; bottom: 15px; right: 15px; }
+            .whatsapp-btn { width: 42px; height: 42px; font-size: 20px; bottom: 70px; right: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader">
+            <div class="heart">💛</div>
+            <p style="color: var(--deep-pink); font-weight: 600;">Golden SHE</p>
+            <p style="font-size: 12px; color: var(--gray);">Empowering Her Every Cycle...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Golden SHE</h1>
+                <p>Because SHE is Strong & Secure</p>
+            </div>
+            <button class="menu-toggle" id="mobileMenuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="impact.html">Impact</a></li>
+                <li><a href="distributors.php">Partners</a></li>
+                <li><a href="blog.php">Blog</a></li>
+                <li><a href="contact.php">Contact</a></li>
+                <li><a href="investors.html" class="btn-primary active">Invest</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1 data-aos="fade-down">Invest in Golden SHE <span class="live-indicator"></span></h1>
+        <p data-aos="fade-up" data-aos-delay="100">High-growth consumer brand with measurable social impact across Africa.</p>
+    </section>
+
+    <!-- Problem & Solution -->
+    <section class="section" data-aos="fade-up">
+        <h2 class="section-title" data-aos="fade-up">Problem & Solution</h2>
+        <div class="pitch-grid">
+            <div class="pitch-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="pitch-icon">⚠️</div>
+                <h3>The Problem</h3>
+                <ul>
+                    <li><i class="fas fa-times-circle"></i> Limited access to affordable sanitary pads in Lesotho</li>
+                    <li><i class="fas fa-times-circle"></i> Girls miss school during their periods</li>
+                    <li><i class="fas fa-times-circle"></i> High cost of imported products</li>
+                    <li><i class="fas fa-times-circle"></i> Lack of menstrual health education</li>
+                    <li><i class="fas fa-times-circle"></i> Stigma around menstruation</li>
+                </ul>
+            </div>
+            <div class="pitch-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="pitch-icon">✨</div>
+                <h3>The Solution</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Locally branded, affordable sanitary pads</li>
+                    <li><i class="fas fa-check-circle"></i> Promotes dignity, hygiene, and confidence</li>
+                    <li><i class="fas fa-check-circle"></i> Menstrual health education programs</li>
+                    <li><i class="fas fa-check-circle"></i> Community outreach and partnerships</li>
+                    <li><i class="fas fa-check-circle"></i> Buy One, Give One impact model</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Opportunity -->
+    <section class="section section-pink" data-aos="fade-up">
+        <h2 class="section-title" data-aos="fade-up">Market Opportunity</h2>
+        <div class="stats-grid">
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stat-number">10-45</div>
+                <div class="stat-label">Target Age Range</div>
+                <p>Girls and women in Lesotho</p>
+            </div>
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stat-number">NGOs</div>
+                <div class="stat-label">Schools, Clinics</div>
+                <p>Retailers & Partners</p>
+            </div>
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stat-number">High</div>
+                <div class="stat-label">Demand</div>
+                <p>Underserved regions</p>
+            </div>
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="stat-number">Few</div>
+                <div class="stat-label">Local Competitors</div>
+                <p>Meaningful community positioning</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model Roadmap -->
+    <section class="section" data-aos="fade-up">
+        <h2 class="section-title" data-aos="fade-up">Business Model</h2>
+        <div class="roadmap">
+            <div class="phase" data-aos="fade-right" data-aos-delay="100">
+                <div class="phase-number">1</div>
+                <h4>Initial Phase</h4>
+                <p>Import branded pads and packaging from China. Establish market presence and brand awareness.</p>
+            </div>
+            <div class="phase" data-aos="fade-up" data-aos-delay="200">
+                <div class="phase-number">2</div>
+                <h4>Second Phase</h4>
+                <p>Package and label pads locally with Golden SHE branding. Create local jobs and reduce costs.</p>
+            </div>
+            <div class="phase" data-aos="fade-left" data-aos-delay="300">
+                <div class="phase-number">3</div>
+                <h4>Third Phase</h4>
+                <p>Manufacture and package pads locally. Full vertical integration and sustainability.</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <p><strong>Sales Channels:</strong> Schools, Clinics, Retailers, and Partner NGOs</p>
+        </div>
+    </section>
+
+    <!-- Expected Benefits -->
+    <section class="section section-pink" data-aos="fade-up">
+        <h2 class="section-title" data-aos="fade-up">Expected Benefits</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="benefit-icon">📈</div>
+                <h4>Market Expansion</h4>
+                <p>Growing demand across Southern Africa</p>
+            </div>
+            <div class="benefit-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="benefit-icon">💼</div>
+                <h4>Job Creation</h4>
+                <p>Local employment opportunities</p>
+            </div>
+            <div class="benefit-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="benefit-icon">🏭</div>
+                <h4>Local Production</h4>
+                <p>Reduced costs, increased quality control</p>
+            </div>
+            <div class="benefit-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="benefit-icon">🌍</div>
+                <h4>Sustainable Growth</h4>
+                <p>Long-term impact and scalability</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Pitch Deck -->
+    <section class="section" data-aos="zoom-in">
+        <div class="download-section" data-aos="flip-up">
+            <h2><i class="fas fa-download"></i> Download Pitch Deck</h2>
+            <p>Get the complete investor presentation with financial projections, market analysis, and impact metrics.</p>
+            <a href="Golden SHE Pitch Deck Website.pptx" download class="btn-download">
+                <i class="fas fa-file-powerpoint"></i> Download PPTX
+            </a>
+            <a href="contact.php" class="btn-download btn-outline-download">
+                <i class="fas fa-envelope"></i> Request via Email
+            </a>
+        </div>
+    </section>
+
+    <!-- Go-to-Market Strategy -->
+    <section class="section" data-aos="fade-up">
+        <h2 class="section-title" data-aos="fade-up">Go-to-Market Strategy</h2>
+        <div class="pitch-grid">
+            <div class="pitch-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="pitch-icon">📱</div>
+                <h3>Marketing</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Social media campaigns</li>
+                    <li><i class="fas fa-check-circle"></i> Radio advertisements</li>
+                    <li><i class="fas fa-check-circle"></i> Flyer distribution</li>
+                </ul>
+            </div>
+            <div class="pitch-card" data-aos="flip-up" data-aos-delay="200">
+                <div class="pitch-icon">🏫</div>
+                <h3>Sampling Programs</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Schools outreach</li>
+                    <li><i class="fas fa-check-circle"></i> Community events</li>
+                    <li><i class="fas fa-check-circle"></i> Educational workshops</li>
+                </ul>
+            </div>
+            <div class="pitch-card" data-aos="flip-right" data-aos-delay="300">
+                <div class="pitch-icon">🤝</div>
+                <h3>Partnerships</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> NGO collaborations</li>
+                    <li><i class="fas fa-check-circle"></i> Clinic distribution</li>
+                    <li><i class="fas fa-check-circle"></i> Retail partnerships</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="section section-pink" data-aos="fade-up">
+        <h2 class="section-title" data-aos="fade-up">Leadership Team</h2>
+        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+            <div class="stat-card" data-aos="flip-left" data-aos-delay="100">
+                <div style="font-size: 60px;">👩‍💼</div>
+                <h3 style="color: var(--deep-pink); font-size: 22px;">Relebohile Faatse</h3>
+                <div class="stat-label">Founder & CEO</div>
+                <p>Visionary leader driving menstrual health empowerment in Lesotho.</p>
+            </div>
+            <div class="stat-card" data-aos="flip-right" data-aos-delay="200">
+                <div style="font-size: 60px;">👩‍⚖️</div>
+                <h3 style="color: var(--deep-pink); font-size: 22px;">Matsepang Thato Vumbukani</h3>
+                <div class="stat-label">Co-Founder & Executive Director</div>
+                <p>Strategic operations and community partnerships.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" data-aos="zoom-in">
+        <h2>Ready to Make an Impact?</h2>
+        <p>Join us in building a movement that creates dignity, confidence, and opportunity.</p>
+        <a href="contact.php" class="btn-cta"><i class="fas fa-calendar"></i> Schedule a Call</a>
+        <a href="contact.php" class="btn-cta btn-cta-outline"><i class="fas fa-envelope"></i> Request Information</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                <h4>Golden SHE</h4>
+                <p>Because SHE is Strong & Secure</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="impact.html">Impact</a></li>
+                    <li><a href="distributors.php">Partners</a></li>
+                    <li><a href="blog.php">Blog</a></li>
+                    <li><a href="contact.php">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                <h4>Get Involved</h4>
+                <ul>
+                    <li><a href="distributors.php">Become a Partner</a></li>
+                    <li><a href="distributors.php">Become a Distributor</a></li>
+                    <li><a href="investors.html">Invest in Impact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="400">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Maseru, Lesotho</li>
+                    <li><i class="fas fa-phone"></i> +266 6279 0939</li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:sales@goldenshe.co.ls">sales@goldenshe.co.ls</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Golden SHE (Pty) Ltd. All rights reserved.</p>
+            <p>💛 Golden SHE is building confidence, protecting dignity, creating opportunity, supporting education, and empowering women and girls to thrive every day of every month. 💛</p>
+            <p class="powered">Powered by TP Technologies</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/26662790939?text=Hello%20Golden%20SHE%2C%20I%27m%20interested%20in%20investing" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({ 
+            duration: 800, 
+            once: false, 
+            offset: 100,
+            easing: 'ease-in-out',
+            mirror: true
+        });
+        
+        // Preloader
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('preloader').classList.add('hide');
+            }, 800);
+        });
+        
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                navLinks.classList.toggle('active');
+            });
+            
+            const allLinks = navLinks.querySelectorAll('a');
+            allLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('active');
+                });
+            });
+            
+            document.addEventListener('click', function(event) {
+                if (navLinks.classList.contains('active') && 
+                    !navLinks.contains(event.target) && 
+                    !menuToggle.contains(event.target)) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        }
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Back to top button
+            const backBtn = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backBtn.classList.add('show');
+            } else {
+                backBtn.classList.remove('show');
+            }
+        });
+        
+        // Back to top click
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

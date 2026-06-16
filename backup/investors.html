@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden SHE - Investors | Invest in Impact</title>
+    <meta name="description" content="Invest in Golden SHE. Join us in empowering women and girls across Africa through affordable menstrual health products and sustainable local manufacturing.">
+    <meta name="keywords" content="impact investing, menstrual health investment, women empowerment, social enterprise, Lesotho">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #2D2D2D;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --deep-pink: #C2185B;
+            --light-pink: #F8BBD0;
+            --soft-pink: #FCE4EC;
+            --gold: #D4AF37;
+            --dark: #2D2D2D;
+            --gray: #666666;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--soft-pink); }
+        ::-webkit-scrollbar-thumb { background: var(--deep-pink); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--light-pink) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+        .preloader.hide { opacity: 0; visibility: hidden; }
+        .loader .heart { font-size: 60px; animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .navbar.scrolled { background: white; box-shadow: 0 5px 30px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo h1 { color: var(--deep-pink); font-size: 28px; font-family: 'Playfair Display', serif; }
+        .logo p { font-size: 11px; color: var(--gold); font-style: italic; letter-spacing: 1px; }
+        .nav-links { display: flex; list-style: none; gap: 30px; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; transition: all 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--deep-pink); transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover { color: var(--deep-pink); }
+        .btn-primary { background: var(--deep-pink); color: white; padding: 8px 25px; border-radius: 30px; transition: all 0.3s; }
+        .btn-primary:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(194,24,91,0.3); }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--light-pink) 100%);
+            padding: 160px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before { content: '📈'; position: absolute; font-size: 250px; opacity: 0.08; bottom: -80px; right: -80px; animation: float 6s infinite; }
+        .page-header::after { content: '💛'; position: absolute; font-size: 180px; opacity: 0.08; top: -60px; left: -60px; animation: float 8s infinite reverse; }
+        @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+        .page-header h1 { font-size: 56px; color: var(--deep-pink); margin-bottom: 15px; font-weight: 800; font-family: 'Playfair Display', serif; }
+        .page-header p { font-size: 20px; color: var(--gray); max-width: 700px; margin: 0 auto; }
+
+        .section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-pink { background: linear-gradient(135deg, var(--soft-pink) 0%, var(--light-pink) 100%); }
+        .section-title { text-align: center; font-size: 42px; color: var(--deep-pink); margin-bottom: 15px; font-weight: 700; font-family: 'Playfair Display', serif; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 3px; background: linear-gradient(90deg, var(--deep-pink), var(--gold)); margin: 15px auto 0; border-radius: 2px; }
+        .section-divider { width: 80px; height: 3px; background: linear-gradient(90deg, var(--deep-pink), var(--gold)); margin: 0 auto 40px; border-radius: 2px; }
+
+        /* Pitch Grid */
+        .pitch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 40px; }
+        .pitch-card { background: white; border-radius: 20px; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: all 0.3s; border-bottom: 3px solid var(--gold); }
+        .pitch-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .pitch-icon { font-size: 55px; margin-bottom: 20px; }
+        .pitch-card h3 { color: var(--deep-pink); font-size: 24px; margin-bottom: 15px; font-family: 'Playfair Display', serif; }
+        .pitch-card ul { list-style: none; padding-left: 0; }
+        .pitch-card li { padding: 10px 0; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 10px; }
+        .pitch-card li:last-child { border-bottom: none; }
+        .pitch-card li i { color: var(--gold); width: 20px; }
+
+        /* Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 40px; }
+        .stat-card { background: white; padding: 35px 20px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: all 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-number { font-size: 48px; font-weight: 800; color: var(--deep-pink); font-family: 'Playfair Display', serif; }
+        .stat-label { color: var(--gray); font-weight: 500; margin-top: 10px; }
+
+        /* Roadmap */
+        .roadmap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; margin-top: 40px; position: relative; }
+        .roadmap::before { content: ''; position: absolute; top: 60px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, var(--deep-pink), var(--gold), var(--deep-pink)); z-index: 0; }
+        .phase { flex: 1; background: white; padding: 35px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.08); position: relative; z-index: 1; transition: all 0.3s; }
+        .phase:hover { transform: translateY(-5px); }
+        .phase-number { background: var(--deep-pink); color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-weight: bold; font-size: 24px; transition: all 0.3s; }
+        .phase:hover .phase-number { transform: scale(1.1); background: var(--gold); }
+        .phase h4 { font-size: 22px; margin-bottom: 15px; color: var(--deep-pink); }
+        .phase p { color: var(--gray); }
+
+        /* Benefits Grid */
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 40px; }
+        .benefit-card { background: white; padding: 30px; border-radius: 20px; text-align: center; transition: all 0.3s; border-left: 3px solid var(--gold); }
+        .benefit-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .benefit-icon { font-size: 45px; margin-bottom: 15px; }
+        .benefit-card h4 { color: var(--deep-pink); font-size: 18px; margin-bottom: 10px; }
+
+        /* Download Section */
+        .download-section { background: linear-gradient(135deg, var(--deep-pink) 0%, #8E1A4F 100%); border-radius: 30px; padding: 50px 40px; text-align: center; color: white; margin: 40px auto; }
+        .download-section h2 { font-size: 32px; margin-bottom: 15px; font-family: 'Playfair Display', serif; }
+        .btn-download { background: white; color: var(--deep-pink); padding: 14px 35px; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s; margin: 10px; }
+        .btn-download:hover { background: var(--gold); transform: translateY(-3px); }
+        .btn-outline-download { background: transparent; border: 2px solid white; color: white; }
+        .btn-outline-download:hover { background: white; color: var(--deep-pink); }
+
+        /* CTA Section */
+        .cta-section { background: linear-gradient(135deg, var(--gold) 0%, var(--deep-pink) 100%); color: white; text-align: center; padding: 80px 20px; }
+        .cta-section h2 { font-size: 42px; margin-bottom: 20px; font-family: 'Playfair Display', serif; }
+        .btn-cta { background: white; color: var(--deep-pink); padding: 14px 35px; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-block; margin: 10px; transition: all 0.3s; }
+        .btn-cta-outline { background: transparent; border: 2px solid white; color: white; }
+        .btn-cta:hover, .btn-cta-outline:hover { transform: translateY(-3px); }
+
+        /* Footer */
+        .footer { background: #1a1a2e; color: #999; text-align: center; padding: 60px 20px 30px; }
+        .footer a { color: var(--gold); text-decoration: none; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: left; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .social-links a:hover { background: var(--gold); transform: translateY(-3px); }
+        .copyright { border-top: 1px solid #333; padding-top: 30px; }
+        .powered { margin-top: 15px; font-size: 12px; opacity: 0.7; }
+
+        /* Back to Top & WhatsApp */
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: var(--deep-pink); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 999; border: none; font-size: 20px; }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--gold); transform: translateY(-5px); }
+        .whatsapp-btn { position: fixed; bottom: 100px; right: 20px; background: #25D366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 999; transition: all 0.3s; text-decoration: none; }
+        .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(37,211,102,0.4); }
+
+        .menu-toggle { display: none; font-size: 28px; cursor: pointer; }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; text-align: center; padding: 20px 0; }
+            .nav-links.active { display: flex; }
+            .page-header h1 { font-size: 36px; }
+            .section-title { font-size: 32px; }
+            .phase { min-width: 100%; }
+            .roadmap::before { display: none; }
+            .download-section { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader">
+            <div class="heart">💛</div>
+            <p style="color: var(--deep-pink);">Golden SHE</p>
+            <p style="font-size: 12px;">Empowering Her Every Cycle...</p>
+        </div>
+    </div>
+
+    <!-- Navigation - UPDATED: Added Blog link and fixed Contact link -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Golden SHE</h1>
+                <p>Because SHE is Strong & Secure</p>
+            </div>
+            <div class="menu-toggle">☰</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="impact.html">Impact</a></li>
+                <li><a href="distributors.html">Partners</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="investors.html" class="btn-primary active">Invest</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1 data-aos="fade-up">Invest in Golden SHE</h1>
+        <p data-aos="fade-up" data-aos-delay="100">High-growth consumer brand with measurable social impact across Africa.</p>
+    </section>
+
+    <!-- Problem & Solution -->
+    <section class="section" data-aos="fade-up">
+        <h2 class="section-title">Problem & Solution</h2>
+        <div class="pitch-grid">
+            <div class="pitch-card" data-aos="zoom-in">
+                <div class="pitch-icon">⚠️</div>
+                <h3>The Problem</h3>
+                <ul>
+                    <li><i class="fas fa-times-circle"></i> Limited access to affordable sanitary pads in Lesotho</li>
+                    <li><i class="fas fa-times-circle"></i> Girls miss school during their periods</li>
+                    <li><i class="fas fa-times-circle"></i> High cost of imported products</li>
+                    <li><i class="fas fa-times-circle"></i> Lack of menstrual health education</li>
+                    <li><i class="fas fa-times-circle"></i> Stigma around menstruation</li>
+                </ul>
+            </div>
+            <div class="pitch-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="pitch-icon">✨</div>
+                <h3>The Solution</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Locally branded, affordable sanitary pads</li>
+                    <li><i class="fas fa-check-circle"></i> Promotes dignity, hygiene, and confidence</li>
+                    <li><i class="fas fa-check-circle"></i> Menstrual health education programs</li>
+                    <li><i class="fas fa-check-circle"></i> Community outreach and partnerships</li>
+                    <li><i class="fas fa-check-circle"></i> Buy One, Give One impact model</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Opportunity -->
+    <section class="section section-pink" data-aos="fade-up">
+        <h2 class="section-title">Market Opportunity</h2>
+        <div class="stats-grid">
+            <div class="stat-card" data-aos="zoom-in"><div class="stat-number">10-45</div><div class="stat-label">Target Age Range</div><p style="margin-top: 10px;">Girls and women in Lesotho</p></div>
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="100"><div class="stat-number">NGOs</div><div class="stat-label">Schools, Clinics</div><p style="margin-top: 10px;">Retailers & Partners</p></div>
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="200"><div class="stat-number">High</div><div class="stat-label">Demand</div><p style="margin-top: 10px;">Underserved regions</p></div>
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="300"><div class="stat-number">Few</div><div class="stat-label">Local Competitors</div><p style="margin-top: 10px;">Meaningful community positioning</p></div>
+        </div>
+    </section>
+
+    <!-- Business Model Roadmap -->
+    <section class="section" data-aos="fade-up">
+        <h2 class="section-title">Business Model</h2>
+        <div class="roadmap">
+            <div class="phase" data-aos="fade-right"><div class="phase-number">1</div><h4>Initial Phase</h4><p>Import branded pads and packaging from China. Establish market presence and brand awareness.</p></div>
+            <div class="phase" data-aos="fade-up"><div class="phase-number">2</div><h4>Second Phase</h4><p>Package and label pads locally with Golden SHE branding. Create local jobs and reduce costs.</p></div>
+            <div class="phase" data-aos="fade-left"><div class="phase-number">3</div><h4>Third Phase</h4><p>Manufacture and package pads locally. Full vertical integration and sustainability.</p></div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;"><p><strong>Sales Channels:</strong> Schools, Clinics, Retailers, and Partner NGOs</p></div>
+    </section>
+
+    <!-- Expected Benefits -->
+    <section class="section section-pink" data-aos="fade-up">
+        <h2 class="section-title">Expected Benefits</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card" data-aos="zoom-in"><div class="benefit-icon">📈</div><h4>Market Expansion</h4><p>Growing demand across Southern Africa</p></div>
+            <div class="benefit-card" data-aos="zoom-in" data-aos-delay="100"><div class="benefit-icon">💼</div><h4>Job Creation</h4><p>Local employment opportunities</p></div>
+            <div class="benefit-card" data-aos="zoom-in" data-aos-delay="200"><div class="benefit-icon">🏭</div><h4>Local Production</h4><p>Reduced costs, increased quality control</p></div>
+            <div class="benefit-card" data-aos="zoom-in" data-aos-delay="300"><div class="benefit-icon">🌍</div><h4>Sustainable Growth</h4><p>Long-term impact and scalability</p></div>
+        </div>
+    </section>
+
+    <!-- Download Pitch Deck -->
+    <section class="section" data-aos="zoom-in">
+        <div class="download-section">
+            <h2><i class="fas fa-download"></i> Download Pitch Deck</h2>
+            <p>Get the complete investor presentation with financial projections, market analysis, and impact metrics.</p>
+            <a href="Golden SHE Pitch Deck Website.pptx" download class="btn-download" onclick="showToast('Pitch Deck download started!')"><i class="fas fa-file-powerpoint"></i> Download PPTX</a>
+            <a href="contact.html" class="btn-download btn-outline-download"><i class="fas fa-envelope"></i> Request via Email</a>
+        </div>
+    </section>
+
+    <!-- Go-to-Market Strategy -->
+    <section class="section" data-aos="fade-up">
+        <h2 class="section-title">Go-to-Market Strategy</h2>
+        <div class="pitch-grid">
+            <div class="pitch-card" data-aos="flip-left"><div class="pitch-icon">📱</div><h3>Marketing</h3><ul><li><i class="fas fa-check-circle"></i> Social media campaigns</li><li><i class="fas fa-check-circle"></i> Radio advertisements</li><li><i class="fas fa-check-circle"></i> Flyer distribution</li></ul></div>
+            <div class="pitch-card" data-aos="flip-up"><div class="pitch-icon">🏫</div><h3>Sampling Programs</h3><ul><li><i class="fas fa-check-circle"></i> Schools outreach</li><li><i class="fas fa-check-circle"></i> Community events</li><li><i class="fas fa-check-circle"></i> Educational workshops</li></ul></div>
+            <div class="pitch-card" data-aos="flip-right"><div class="pitch-icon">🤝</div><h3>Partnerships</h3><ul><li><i class="fas fa-check-circle"></i> NGO collaborations</li><li><i class="fas fa-check-circle"></i> Clinic distribution</li><li><i class="fas fa-check-circle"></i> Retail partnerships</li></ul></div>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="section section-pink" data-aos="fade-up">
+        <h2 class="section-title">Leadership Team</h2>
+        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+            <div class="stat-card" data-aos="flip-left"><div style="font-size: 60px;">👩‍💼</div><h3 style="color: var(--deep-pink);">Relebohile Faatse</h3><div class="stat-label">Founder & CEO</div><p style="margin-top: 10px;">Visionary leader driving menstrual health empowerment in Lesotho.</p></div>
+            <div class="stat-card" data-aos="flip-right"><div style="font-size: 60px;">👩‍⚖️</div><h3 style="color: var(--deep-pink);">Matsepang Thato Vumbukani</h3><div class="stat-label">Co-Founder & Executive Director</div><p style="margin-top: 10px;">Strategic operations and community partnerships.</p></div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" data-aos="zoom-in">
+        <h2>Ready to Make an Impact?</h2>
+        <p style="font-size: 18px; margin-bottom: 30px;">Join us in building a movement that creates dignity, confidence, and opportunity.</p>
+        <a href="contact.html" class="btn-cta"><i class="fas fa-calendar"></i> Schedule a Call</a>
+        <a href="contact.html" class="btn-cta btn-cta-outline"><i class="fas fa-envelope"></i> Request Information</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Golden SHE</h4><p>Because SHE is Strong & Secure</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="products.html">Products</a></li><li><a href="impact.html">Impact</a></li><li><a href="distributors.html">Partners</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+            <div class="footer-col"><h4>Get Involved</h4><ul><li><a href="distributors.html">Become a Partner</a></li><li><a href="distributors.html">Become a Distributor</a></li><li><a href="investors.html">Invest in Impact</a></li></ul></div>
+            <div class="footer-col"><h4>Contact</h4><ul><li><i class="fas fa-map-marker-alt"></i> Maseru, Lesotho</li><li><i class="fas fa-phone"></i> +266 6279 0939</li><li><i class="fas fa-envelope"></i> <a href="mailto:sales@goldenshe.co.ls">sales@goldenshe.co.ls</a></li></ul></div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Golden SHE (Pty) Ltd. All rights reserved.</p>
+            <p>💛 Golden SHE is building confidence, protecting dignity, creating opportunity, supporting education, and empowering women and girls to thrive every day of every month. 💛</p>
+            <p class="powered">Powered by TP Technologies</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/26662790939?text=Hello%20Golden%20SHE%2C%20I%27m%20interested%20in%20investing" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- Toast Notification -->
+    <div id="toast" style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #1a1a2e; color: white; padding: 15px 25px; border-radius: 50px; display: flex; align-items: center; gap: 12px; z-index: 1000; transition: transform 0.3s; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+        <span id="toast-message">Welcome!</span>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => { preloader.classList.add('hide'); setTimeout(() => { preloader.style.display = 'none'; }, 500); }, 1000);
+        });
+
+        AOS.init({ duration: 800, once: false, offset: 100, mirror: true });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            const backToTop = document.getElementById('backToTop');
+            window.scrollY > 50 ? navbar.classList.add('scrolled') : navbar.classList.remove('scrolled');
+            window.scrollY > 300 ? backToTop.classList.add('show') : backToTop.classList.remove('show');
+        });
+
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.style.transform = 'translateX(-50%) translateY(0)';
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.style.transform = 'translateX(-50%) translateY(100px)';
+            }, 3000);
+        }
+
+        setTimeout(() => { showToast('📈 Welcome to Golden SHE Investors!'); }, 1500);
+    </script>
+</body>
+</html>
